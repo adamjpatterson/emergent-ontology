@@ -10,6 +10,7 @@ PACKAGES = ('codex', 'claude-code', 'opencode')
 MANAGED_DIRECTORIES = ('scripts', 'assets')
 SHARED_FILES = (
     'requirements.txt',
+    'references/construction-template.md',
     'references/modular-graphs.md',
     'references/update-graph.md',
     'references/visualization-template.md',

@@ -19,6 +19,7 @@ class SynchronizationTests(unittest.TestCase):
         (self.root / 'dev').mkdir()
         shutil.copyfile(ROOT / 'dev/build.py', self.root / 'dev/build.py')
         for name in ('requirements.txt', 'scripts/tool.py', 'assets/viewer.html',
+                     'references/construction-template.md',
                      'references/modular-graphs.md', 'references/update-graph.md',
                      'references/visualization-template.md',
                      'references/visualization-tools.md'):
@@ -61,6 +62,16 @@ class SynchronizationTests(unittest.TestCase):
         self.assertEqual(destination.read_bytes(), (self.root / 'shared/requirements.txt').read_bytes())
         self.assertEqual(self.run_sync('--check').returncode, 0)
 
+    def test_construction_template_updates_every_package(self):
+        self.synchronize()
+        self.write('shared/references/construction-template.md', 'revised construction prompt')
+        self.assertEqual(self.run_sync('--check').returncode, 1)
+        self.synchronize()
+        for client in ('codex', 'claude-code', 'opencode'):
+            template = self.root / 'skills' / f'emergent-ontology-{client}' / 'references/construction-template.md'
+            self.assertEqual(template.read_text(), 'revised construction prompt')
+        self.assertEqual(self.run_sync('--check').returncode, 0)
+
     def test_new_nested_shared_files_are_discovered(self):
         self.synchronize()
         self.write('shared/scripts/nested/new.py', 'new script')
@@ -76,7 +87,7 @@ class SynchronizationTests(unittest.TestCase):
         (self.root / 'shared/scripts/tool.py').unlink()
         obsolete = self.write(self.package + 'assets/old.svg', 'obsolete')
         preserved = [self.write(self.package + name, 'platform specific') for name in
-                     ('SKILL.md', 'references/construction-template.md', 'references/custom.md',
+                     ('SKILL.md', 'references/custom.md',
                       'agents/openai.yaml', 'custom.txt')]
         result = self.run_sync('--check')
         self.assertEqual(result.returncode, 1)

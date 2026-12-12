@@ -38,7 +38,7 @@ The ttl-explorer dependency provides and tests the browser viewer.
 | --- | --- |
 | Shared graph tools, exporter, requirements, and shared references | `shared/` |
 | Package license | Root `LICENSE` |
-| Agent entry points, construction templates, invocation metadata | Each package under `skills/` |
+| Agent entry points and invocation metadata | Each package under `skills/` |
 | Development tooling and tests | `dev/` |
 
 After changing managed sources, synchronize package copies:
