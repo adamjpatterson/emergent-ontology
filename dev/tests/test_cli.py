@@ -18,7 +18,7 @@ class CommandLineTests(unittest.TestCase):
         self.source.write_text(TURTLE)
 
     def run_command(self, command, *args):
-        return subprocess.run([sys.executable, str(ROOT / 'skills/semantic-knowledge-graph-codex/scripts' / command),
+        return subprocess.run([sys.executable, str(ROOT / 'skills/emergent-ontology-codex/scripts' / command),
                                *map(str, args)], cwd=self.directory, capture_output=True, text=True, timeout=30)
 
     def test_default_export_is_offline_html(self):

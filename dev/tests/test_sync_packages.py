@@ -24,7 +24,7 @@ class SynchronizationTests(unittest.TestCase):
                      'references/visualization-tools.md'):
             self.write('shared/' + name, 'source: ' + name)
         self.write('LICENSE', 'license')
-        self.package = 'skills/semantic-knowledge-graph-codex/'
+        self.package = 'skills/emergent-ontology-codex/'
 
     def write(self, name, text):
         path = self.root / name
@@ -47,7 +47,7 @@ class SynchronizationTests(unittest.TestCase):
         self.assertFalse((self.root / 'skills').exists())
         self.synchronize()
         for client in ('codex', 'claude-code', 'opencode'):
-            package = self.root / 'skills' / f'semantic-knowledge-graph-{client}'
+            package = self.root / 'skills' / f'emergent-ontology-{client}'
             self.assertEqual((package / 'scripts/tool.py').read_text(), 'source: scripts/tool.py')
             self.assertEqual((package / 'LICENSE').read_text(), 'license')
         self.assertEqual(self.run_sync('--check').returncode, 0)
@@ -134,7 +134,7 @@ class SynchronizationTests(unittest.TestCase):
         self.write('shared/scripts/old/module.py', 'old module')
         self.synchronize()
         for client in ('codex', 'claude-code', 'opencode'):
-            package = f'skills/semantic-knowledge-graph-{client}/'
+            package = f'skills/emergent-ontology-{client}/'
             self.write(package + 'scripts/old/__pycache__/module.pyc', 'old cache')
             self.write(package + 'scripts/old/module.pyc', 'legacy cache')
             self.write(package + 'scripts/__pycache__/other.pyc', 'keep cache')
@@ -144,7 +144,7 @@ class SynchronizationTests(unittest.TestCase):
         self.assertTrue((self.root / self.package / 'scripts/old/module.py').exists())
         self.synchronize()
         for client in ('codex', 'claude-code', 'opencode'):
-            package = self.root / 'skills' / f'semantic-knowledge-graph-{client}'
+            package = self.root / 'skills' / f'emergent-ontology-{client}'
             self.assertEqual((package / 'scripts/old').read_text(), 'replacement')
             self.assertEqual((package / 'scripts/__pycache__/other.pyc').read_text(), 'keep cache')
         self.assertEqual(self.run_sync('--check').returncode, 0)

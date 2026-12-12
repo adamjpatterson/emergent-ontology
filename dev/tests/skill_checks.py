@@ -5,9 +5,9 @@ import re
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-CODEX = ROOT / 'skills/semantic-knowledge-graph-codex'
-CLAUDE_CODE = ROOT / 'skills/semantic-knowledge-graph-claude-code'
-OPENCODE = ROOT / 'skills/semantic-knowledge-graph-opencode'
+CODEX = ROOT / 'skills/emergent-ontology-codex'
+CLAUDE_CODE = ROOT / 'skills/emergent-ontology-claude-code'
+OPENCODE = ROOT / 'skills/emergent-ontology-opencode'
 PACKAGES = [CODEX, CLAUDE_CODE, OPENCODE]
 
 

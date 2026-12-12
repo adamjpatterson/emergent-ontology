@@ -14,7 +14,7 @@ class ClaudeCodeSkillTests(unittest.TestCase):
     def test_skill_uses_its_own_directory(self):
         text = (CLAUDE_CODE / 'SKILL.md').read_text(encoding='utf-8')
         self.assertIn('${CLAUDE_SKILL_DIR}/scripts/validate_graph.py', text)
-        self.assertNotIn('$semantic-knowledge-graph', text)
+        self.assertNotIn('$emergent-ontology', text)
 
     def test_guide_invokes_the_skill(self):
         guide = (ROOT / 'docs/claude-code.md').read_text(encoding='utf-8')

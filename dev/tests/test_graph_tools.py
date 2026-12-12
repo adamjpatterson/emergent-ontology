@@ -6,7 +6,7 @@ from rdflib import Graph, Literal, Namespace, URIRef, XSD
 
 from skill_checks import ROOT
 import sys
-sys.path.insert(0, str(ROOT / 'skills/semantic-knowledge-graph-codex/scripts'))
+sys.path.insert(0, str(ROOT / 'skills/emergent-ontology-codex/scripts'))
 from graph_io import load_graph, load_graphs
 from validate_graph import validate
 

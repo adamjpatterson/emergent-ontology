@@ -1,4 +1,4 @@
-# Semantic Knowledge Graph for Codex
+# Emergent Ontology for Codex
 
 Construct a semantic knowledge graph using Codex.
 
@@ -25,7 +25,7 @@ Choose either the [user-level installation](#user-level-installation) or the
 Enter this in Codex for use across projects:
 
 ```text
-Use $skill-installer to install the semantic-knowledge-graph-codex skill from adamjpatterson/semantic-knowledge-graph, path skills/semantic-knowledge-graph-codex, using --ref main into ~/.agents/skills using --dest.
+Use $skill-installer to install the emergent-ontology-codex skill from adamjpatterson/emergent-ontology, path skills/emergent-ontology-codex, using --ref main into ~/.agents/skills using --dest.
 ```
 
 ### Project-level installation
@@ -33,7 +33,7 @@ Use $skill-installer to install the semantic-knowledge-graph-codex skill from ad
 Open Codex in the destination project and enter:
 
 ```text
-Use $skill-installer to install the semantic-knowledge-graph-codex skill from adamjpatterson/semantic-knowledge-graph, path skills/semantic-knowledge-graph-codex, using --ref main into this project's .agents/skills directory using --dest.
+Use $skill-installer to install the emergent-ontology-codex skill from adamjpatterson/emergent-ontology, path skills/emergent-ontology-codex, using --ref main into this project's .agents/skills directory using --dest.
 ```
 
 ### Post-installation steps
@@ -45,7 +45,7 @@ Restart Codex if the installed skill does not appear.
 Enter this in your agent:
 
 ```text
-Update the installed semantic-knowledge-graph-codex skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-codex. Keep its current installation location and preserve any local edits.
+Update the installed emergent-ontology-codex skill from https://github.com/adamjpatterson/emergent-ontology, branch main, directory skills/emergent-ontology-codex. Keep its current installation location and preserve any local edits.
 ```
 
 ## Use the skill
@@ -58,14 +58,14 @@ structural validation and reports the results.
 Invoke the installed skill, replacing square-bracket placeholders with your values:
 
 ```text
-Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]. Save it to [destination].
+Use $emergent-ontology-codex to construct a knowledge graph of [resource]. Save it to [destination].
 ```
 
 To create a catalog and separately loadable graphs instead of one graph, add
 **“Use modular graphs.”**:
 
 ```text
-Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]. Save it to [destination]. Use modular graphs.
+Use $emergent-ontology-codex to construct a knowledge graph of [resource]. Save it to [destination]. Use modular graphs.
 ```
 
 **Before committing or sharing a graph, review it for information you do not intend
@@ -75,7 +75,7 @@ to disclose, including information derived from Git-ignored resources.**
 
 | Part               | Example                               | Purpose                                                                                                                                                                                                                                     |
 | ------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Skill invocation   | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                                                                                                                                                                                      |
+| Skill invocation   | `Use $emergent-ontology-codex` | Selects the skill; invocation syntax may vary by agent                                                                                                                                                                                      |
 | Resource           | `[resource]`                          | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
 | Destination        | `Save it to [destination]`            | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                                                                                                                                                             |
 | Graph organization | `Use modular graphs.`                 | Optionally creates a catalog and related graphs; one graph is the default                                                                                                                                                                   |
@@ -84,11 +84,11 @@ to disclose, including information derived from Git-ignored resources.**
 
 Documents in a local directory:
 
-> Use $semantic-knowledge-graph-codex to construct a knowledge graph of the documents in materials/, using their contents to identify concepts and relationships. Link to the source files rather than embedding their full contents. Save it to KNOWLEDGE.ttl.
+> Use $emergent-ontology-codex to construct a knowledge graph of the documents in materials/, using their contents to identify concepts and relationships. Link to the source files rather than embedding their full contents. Save it to KNOWLEDGE.ttl.
 
 Or, using a short page about the history of the Web:
 
-> Use $semantic-knowledge-graph-codex to construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source, using its contents to identify concepts and relationships. Link to the page rather than embedding its full contents. Save it to KNOWLEDGE.ttl.
+> Use $emergent-ontology-codex to construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source, using its contents to identify concepts and relationships. Link to the page rather than embedding its full contents. Save it to KNOWLEDGE.ttl.
 
 ### How it works
 
@@ -155,7 +155,7 @@ what it models. For modular graphs, they appear in the catalog. Relative resourc
 paths resolve from the file containing the Headers.
 
 ```text
-Use $semantic-knowledge-graph-codex to update KNOWLEDGE.ttl.
+Use $emergent-ontology-codex to update KNOWLEDGE.ttl.
 ```
 
 The agent reviews the recorded resource and scope, including additions and removals,
@@ -184,12 +184,12 @@ module directory. The viewer combines the catalog and every direct-child `.ttl`
 file. To view only the catalog or a selected module, omit the module directory.
 
 ```text
-Use $semantic-knowledge-graph-codex to visualize [graph path] as an offline HTML viewer. Save it to [output directory].
+Use $emergent-ontology-codex to visualize [graph path] as an offline HTML viewer. Save it to [output directory].
 ```
 
 For example:
 
-> Use $semantic-knowledge-graph-codex to visualize KNOWLEDGE.ttl with modules in .knowledge. Save the view to visualizations/.
+> Use $emergent-ontology-codex to visualize KNOWLEDGE.ttl with modules in .knowledge. Save the view to visualizations/.
 
 Open the generated HTML file to explore it offline. Its **Help** section explains
 search, navigation, RDF facts, and SVG download for the current view.

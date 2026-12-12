@@ -1,8 +1,11 @@
-# Semantic Knowledge Graph
+# Emergent Ontology
 
-Agent skills for building a **connected, emergent semantic knowledge graph** in
-[RDF](https://www.w3.org/RDF/) serialized as [Turtle](https://www.w3.org/TR/turtle/),
-with an optional offline HTML viewer and SVG download.
+Build **source-grounded knowledge graphs with ontologies that emerge from your
+materials**.
+
+Agent skills for constructing connected graphs in [RDF](https://www.w3.org/RDF/)
+serialized as [Turtle](https://www.w3.org/TR/turtle/), with an optional offline HTML
+viewer and SVG download.
 
 ## Introduction
 

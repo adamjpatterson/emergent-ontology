@@ -4,7 +4,7 @@
 
 kg:Visualization a kg:Workflow ; rdfs:label "Separate graph visualization task" ;
     rdfs:comment "After graph creation and validation, a requested export produces an offline HTML viewer." ;
-    dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../shared/references/visualization-tools.md> ;
+    dct:source <../skills/emergent-ontology-codex/SKILL.md>, <../shared/references/visualization-tools.md> ;
     kg:uses kg:ModularGraph, kg:ModuleUnion ; kg:implementedBy kg:Exporter ; kg:produces kg:HTMLViewer .
 kg:Exporter a kg:Component ; rdfs:label "export_graph.py wrapper" ;
     rdfs:comment "Passes input, module directory, output directory, stem, and replacement options to ttl-explorer." ;

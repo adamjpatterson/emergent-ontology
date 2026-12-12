@@ -1,4 +1,4 @@
-# Semantic Knowledge Graph for OpenCode
+# Emergent Ontology for OpenCode
 
 Construct a semantic knowledge graph using OpenCode.
 
@@ -27,7 +27,7 @@ Choose either the [user-level installation](#user-level-installation) or the
 Enter this in OpenCode for use across projects:
 
 ```text
-Install the semantic-knowledge-graph-opencode skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-opencode, into ~/.config/opencode/skills/semantic-knowledge-graph-opencode. Include the complete package and preserve any existing local edits.
+Install the emergent-ontology-opencode skill from https://github.com/adamjpatterson/emergent-ontology, branch main, directory skills/emergent-ontology-opencode, into ~/.config/opencode/skills/emergent-ontology-opencode. Include the complete package and preserve any existing local edits.
 ```
 
 ### Project-level installation
@@ -35,7 +35,7 @@ Install the semantic-knowledge-graph-opencode skill from https://github.com/adam
 Open OpenCode in the destination project and enter:
 
 ```text
-Install the semantic-knowledge-graph-opencode skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-opencode, into this project's .opencode/skills/semantic-knowledge-graph-opencode. Include the complete package and preserve any existing local edits.
+Install the emergent-ontology-opencode skill from https://github.com/adamjpatterson/emergent-ontology, branch main, directory skills/emergent-ontology-opencode, into this project's .opencode/skills/emergent-ontology-opencode. Include the complete package and preserve any existing local edits.
 ```
 
 ### Post-installation steps
@@ -47,7 +47,7 @@ Restart OpenCode if the installed skill does not appear.
 Enter this in your agent:
 
 ```text
-Update the installed semantic-knowledge-graph-opencode skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-opencode. Keep its current installation location and preserve any local edits.
+Update the installed emergent-ontology-opencode skill from https://github.com/adamjpatterson/emergent-ontology, branch main, directory skills/emergent-ontology-opencode. Keep its current installation location and preserve any local edits.
 ```
 
 ## Use the skill
@@ -60,14 +60,14 @@ structural validation and reports the results.
 Invoke the installed skill, replacing square-bracket placeholders with your values:
 
 ```text
-@semantic-knowledge-graph-opencode Construct a knowledge graph of [resource]. Save it to [destination].
+@emergent-ontology-opencode Construct a knowledge graph of [resource]. Save it to [destination].
 ```
 
 To create a catalog and separately loadable graphs instead of one graph, add
 **“Use modular graphs.”**:
 
 ```text
-@semantic-knowledge-graph-opencode Construct a knowledge graph of [resource]. Save it to [destination]. Use modular graphs.
+@emergent-ontology-opencode Construct a knowledge graph of [resource]. Save it to [destination]. Use modular graphs.
 ```
 
 **Before committing or sharing a graph, review it for information you do not intend
@@ -77,7 +77,7 @@ to disclose, including information derived from Git-ignored resources.**
 
 | Part | Example | Purpose |
 | ------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Skill invocation | `@semantic-knowledge-graph-opencode` | Selects the skill; invocation syntax may vary by agent |
+| Skill invocation | `@emergent-ontology-opencode` | Selects the skill; invocation syntax may vary by agent |
 | Resource | `[resource]` | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
 | Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 | Graph organization | `Use modular graphs.` | Optionally creates a catalog and related graphs; one graph is the default |
@@ -86,11 +86,11 @@ to disclose, including information derived from Git-ignored resources.**
 
 Documents in a local directory:
 
-> @semantic-knowledge-graph-opencode Construct a knowledge graph of the documents in materials/, using their contents to identify concepts and relationships. Link to the source files rather than embedding their full contents. Save it to KNOWLEDGE.ttl.
+> @emergent-ontology-opencode Construct a knowledge graph of the documents in materials/, using their contents to identify concepts and relationships. Link to the source files rather than embedding their full contents. Save it to KNOWLEDGE.ttl.
 
 Or, using a short page about the history of the Web:
 
-> @semantic-knowledge-graph-opencode Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source, using its contents to identify concepts and relationships. Link to the page rather than embedding its full contents. Save it to KNOWLEDGE.ttl.
+> @emergent-ontology-opencode Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source, using its contents to identify concepts and relationships. Link to the page rather than embedding its full contents. Save it to KNOWLEDGE.ttl.
 
 ### How it works
 
@@ -157,7 +157,7 @@ what it models. For modular graphs, they appear in the catalog. Relative resourc
 paths resolve from the file containing the Headers.
 
 ```text
-@semantic-knowledge-graph-opencode Update KNOWLEDGE.ttl.
+@emergent-ontology-opencode Update KNOWLEDGE.ttl.
 ```
 
 The agent reviews the recorded resource and scope, including additions and removals,
@@ -186,12 +186,12 @@ module directory. The viewer combines the catalog and every direct-child `.ttl`
 file. To view only the catalog or a selected module, omit the module directory.
 
 ```text
-@semantic-knowledge-graph-opencode to visualize [graph path] as an offline HTML viewer. Save it to [output directory].
+@emergent-ontology-opencode to visualize [graph path] as an offline HTML viewer. Save it to [output directory].
 ```
 
 For example:
 
-> @semantic-knowledge-graph-opencode to visualize KNOWLEDGE.ttl with modules in .knowledge. Save the view to visualizations/.
+> @emergent-ontology-opencode to visualize KNOWLEDGE.ttl with modules in .knowledge. Save the view to visualizations/.
 
 Open the generated HTML file to explore it offline. Its **Help** section explains
 search, navigation, RDF facts, and SVG download for the current view.

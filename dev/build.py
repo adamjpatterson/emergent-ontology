@@ -58,7 +58,7 @@ def plan(root):
             raise ValueError(f'Missing or nonregular shared source: {source}')
     copies, obsolete = [], []
     for client in PACKAGES:
-        package = root / 'skills' / f'semantic-knowledge-graph-{client}'
+        package = root / 'skills' / f'emergent-ontology-{client}'
         if package.is_symlink():
             raise ValueError(f'Package directory must not be a symlink: {package}')
         for name, expected in managed.items():

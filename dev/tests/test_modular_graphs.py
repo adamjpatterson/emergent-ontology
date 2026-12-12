@@ -9,7 +9,7 @@ import unittest
 from rdflib import Namespace
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKAGE = ROOT / 'skills/semantic-knowledge-graph-codex'
+PACKAGE = ROOT / 'skills/emergent-ontology-codex'
 sys.path.insert(0, str(PACKAGE / 'scripts'))
 from graph_io import load_graph
 from validate_graph import validate

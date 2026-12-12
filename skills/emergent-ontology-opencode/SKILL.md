@@ -1,14 +1,14 @@
 ---
-name: semantic-knowledge-graph-codex
-description: Build source-grounded, connected semantic knowledge graphs in single or modular form from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to an offline HTML viewer with SVG download. Use when asked to construct, update, or visualize a semantic knowledge graph.
+name: emergent-ontology-opencode
+description: Build source-grounded, connected knowledge graphs with emergent ontologies in single or modular form from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to an offline HTML viewer with SVG download. Use when asked to construct, update, or visualize a knowledge graph or emergent ontology.
 license: MIT
-compatibility: Python 3.10+ and RDFLib are required for validation and visualization.
+compatibility: Designed for OpenCode. Python 3.10+ and RDFLib are required for validation and visualization.
 metadata:
   author: Adam Patterson
-  version: "0.10.0"
+  version: "0.11.0"
 ---
 
-# Semantic Knowledge Graph
+# Emergent Ontology
 
 ## Create the graph
 
@@ -35,7 +35,8 @@ connectivity, and address any reported errors before delivery.
 Use an available Python 3.10+ environment, respecting the user’s chosen
 environment. Check that the dependencies satisfy the installed skill’s `requirements.txt`;
 install from that file if missing or incompatible. Replace
-`<skill-dir>` with the installed skill directory and use the chosen graph path:
+`<skill-dir>` with the installed skill directory (the base directory OpenCode
+reports when loading this skill) and use the chosen graph path:
 
 ```bash
 python "<skill-dir>/scripts/validate_graph.py" KNOWLEDGE.ttl
