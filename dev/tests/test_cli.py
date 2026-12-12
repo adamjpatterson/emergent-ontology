@@ -1,12 +1,19 @@
 """Integration checks for SKG's validator and ttl-explorer adapter."""
+from contextlib import redirect_stdout
+from io import StringIO
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'skills/emergent-ontology-codex/scripts'))
+import export_graph
+
 TURTLE = '<urn:a> <urn:p> <urn:b> .'
 
 class CommandLineTests(unittest.TestCase):
@@ -34,6 +41,38 @@ class CommandLineTests(unittest.TestCase):
         result = self.run_command('export_graph.py', self.source, '--stem', 'custom', '--output-dir', 'views')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.directory / 'views/custom.html').is_file())
+
+    def test_home_relative_output_is_created_and_reported_consistently(self):
+        output = self.directory / 'home with spaces' / 'views' / 'graph.html'
+        expanduser = Path.expanduser
+        run = subprocess.run
+
+        def temporary_home(path):
+            return output.parent if path == Path('~/views') else expanduser(path)
+
+        def guarded_export(command, **kwargs):
+            destination = Path(command[command.index('-o') + 1])
+            # Keep the real subprocess away from the user's actual home directory.
+            self.assertTrue(destination.is_absolute())
+            self.assertIn(self.directory, destination.parents)
+            return run(command, **kwargs)
+
+        stdout = StringIO()
+        previous_directory = Path.cwd()
+        try:
+            os.chdir(self.directory)
+            with patch.object(Path, 'expanduser', temporary_home), \
+                    patch.object(export_graph.subprocess, 'run', side_effect=guarded_export), \
+                    redirect_stdout(stdout):
+                result = export_graph.main([str(self.source), '--output-dir', '~/views'])
+        finally:
+            os.chdir(previous_directory)
+
+        self.assertEqual(result, 0)
+        self.assertTrue(output.is_file())
+        self.assertEqual(json.loads(stdout.getvalue())['outputs'], [str(output)])
+        self.assertFalse((self.directory / '~').exists())
+        self.assertEqual(self.source.read_text(), TURTLE)
 
     def test_existing_output_needs_force(self):
         self.assertEqual(self.run_command('export_graph.py', self.source).returncode, 0)

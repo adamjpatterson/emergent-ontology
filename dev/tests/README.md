@@ -8,7 +8,7 @@ Use the environment and verification commands in [maintenance.md](../maintenance
 | --- | --- |
 | `test_graph_tools.py` | Connectivity, local definitions, RDF identity and lexical spellings |
 | `test_modular_graphs.py` | Catalog-only and combined HTML views, custom module directories, nonrecursive discovery, and input protection |
-| `test_cli.py` | HTML output, custom filenames, invalid inputs, replacement policy, and validation |
+| `test_cli.py` | HTML output, custom filenames, home-relative output paths, invalid inputs, replacement policy, and validation |
 | `test_sync_packages.py` | Missing/stale/new/obsolete copies, platform-file preservation, source failures, file/directory transitions, Python caches |
 | `test_packages.py` | Shared versions, synchronization check, root README links |
 | `codex/test_codex_skill.py` | Frontmatter, invocation metadata, local skill and guide links |
