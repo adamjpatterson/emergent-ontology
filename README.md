@@ -22,6 +22,17 @@ knowledge. The
 [working hypotheses](docs/working-hypotheses.md) document discusses questions guiding the
 development of this skill.
 
+## Use cases
+
+- **APIs and languages:** Map functions, types, constraints, and interactions,
+  with links to reference documentation.
+- **Codebases:** Represent components, dependencies, and design relationships
+  to support navigation, debugging, and planning changes.
+- **Research materials:** Connect concepts and evidence across papers, books,
+  or technical documents.
+- **Project knowledge:** Organize decisions, requirements, and supporting
+  materials into a graph an agent can consult.
+
 ## Choose your agent
 
 - [Codex installation and usage](docs/codex.md)
