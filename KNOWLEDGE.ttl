@@ -7,17 +7,11 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 
 cat:Catalog a rdfs:Class ; rdfs:label "Catalog" ; rdfs:comment "Index of separately readable topic graphs." .
-
 cat:Graph a rdfs:Class ; rdfs:label "Graph entry" ; rdfs:comment "Description and location of a topic graph." .
-
 cat:hasGraph a rdf:Property ; rdfs:label "has graph" ; rdfs:comment "Lists a graph in the catalog." ; rdfs:domain cat:Catalog ; rdfs:range cat:Graph .
-
 cat:file a rdf:Property ; rdfs:label "file" ; rdfs:comment "Relative Turtle file path resolved from this catalog." ; rdfs:domain cat:Graph .
-
 cat:subject a rdf:Property ; rdfs:label "subject" ; rdfs:comment "Principal concept covered by a module." ; rdfs:domain cat:Graph .
-
 cat:dependsOn a rdf:Property ; rdfs:label "definition dependency" ; rdfs:comment "Module whose definitions are needed to interpret this module." ; rdfs:domain cat:Graph ; rdfs:range cat:Graph .
-
 cat:relatedTo a rdf:Property ; rdfs:label "related graph" ; rdfs:comment "Optional module useful for a cross-topic question." ; rdfs:domain cat:Graph ; rdfs:range cat:Graph .
 
 cat:Repository a cat:Catalog ; rdfs:label "Repository knowledge graph" ;
