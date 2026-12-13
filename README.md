@@ -25,15 +25,11 @@ development of this skill.
 ### Ontology characteristics
 
 - **Emergent:** Concepts, properties, and relationships develop from the material.
-- **Connected:** Related concepts are linked, with meaningful intermediary nodes
-  where needed.
-- **Definitions first:** Introduced classes and properties receive concise RDF
-  Schema definitions before use where practical.
-- **Inferred relationships:** Connections beyond those stated in sources are
-  identified as inferences.
-- **Source-linked:** Descriptions capture meaning while links provide supporting detail.
-- **Internally meaningful:** Concepts can be explained through descriptions and
-  relationships within the graph, without an external source link.
+- **Connected:** Concepts form a connected graph; intermediary nodes may be used where needed.
+- **Definitions first:** RDF Schema defines introduced vocabulary before use where practical.
+- **Inferred relationships:** Inferences are distinguished from directly supported statements.
+- **Source-linked:** Descriptions capture meaning; links provide supporting detail.
+- **Internally meaningful:** Nodes can be explained within the graph, without external links.
 - **Single or modular:** Use one Turtle file or a catalog of related graph modules.
 
 ## Use cases
