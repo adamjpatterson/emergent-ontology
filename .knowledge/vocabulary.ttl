@@ -9,20 +9,11 @@ kg:Component a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Component" 
 kg:Principle a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Principle" ; rdfs:comment "Interpretive or design rule for graph work." .
 kg:Constraint a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Constraint" ; rdfs:comment "Requirement or limit on behavior and evidence." .
 kg:Hypothesis a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Hypothesis" ; rdfs:comment "Open proposition about effects of graph use." .
-kg:uses a rdf:Property ; rdfs:label "uses" ; rdfs:comment "Applies or relies on another concept." .
-kg:provides a rdf:Property ; rdfs:label "provides" ; rdfs:comment "Offers a capability or artifact." .
-kg:produces a rdf:Property ; rdfs:label "produces" ; rdfs:comment "Creates an artifact or report." .
-kg:implementedBy a rdf:Property ; rdfs:label "implemented by" ; rdfs:comment "Names a supporting implementation component." .
-kg:constrainedBy a rdf:Property ; rdfs:label "constrained by" ; rdfs:comment "Points to a requirement or interpretive limit." .
-kg:verifiedBy a rdf:Property ; rdfs:label "verified by" ; rdfs:comment "Identifies a check of software behavior within its limits." .
-kg:explores a rdf:Property ; rdfs:label "explores" ; rdfs:comment "Relates a workflow or hypothesis to an open question." .
-kg:precedes a rdf:Property ; rdfs:label "precedes" ; rdfs:comment "Places one workflow before another." .
-
-kg:uses rdfs:domain kg:Concept .
-kg:provides rdfs:domain kg:Concept .
-kg:produces rdfs:domain kg:Concept .
-kg:implementedBy rdfs:domain kg:Workflow .
-kg:constrainedBy rdfs:domain kg:Concept .
-kg:verifiedBy rdfs:domain kg:Concept .
-kg:explores rdfs:domain kg:Concept .
-kg:precedes rdfs:domain kg:Workflow .
+kg:uses a rdf:Property ; rdfs:label "uses" ; rdfs:comment "Applies or relies on another concept." ; rdfs:domain kg:Concept .
+kg:provides a rdf:Property ; rdfs:label "provides" ; rdfs:comment "Offers a capability or artifact." ; rdfs:domain kg:Concept .
+kg:produces a rdf:Property ; rdfs:label "produces" ; rdfs:comment "Creates an artifact or report." ; rdfs:domain kg:Concept .
+kg:implementedBy a rdf:Property ; rdfs:label "implemented by" ; rdfs:comment "Names a supporting implementation component." ; rdfs:domain kg:Workflow .
+kg:constrainedBy a rdf:Property ; rdfs:label "constrained by" ; rdfs:comment "Points to a requirement or interpretive limit." ; rdfs:domain kg:Concept .
+kg:verifiedBy a rdf:Property ; rdfs:label "verified by" ; rdfs:comment "Identifies a check of software behavior within its limits." ; rdfs:domain kg:Concept .
+kg:explores a rdf:Property ; rdfs:label "explores" ; rdfs:comment "Relates a workflow or hypothesis to an open question." ; rdfs:domain kg:Concept .
+kg:precedes a rdf:Property ; rdfs:label "precedes" ; rdfs:comment "Places one workflow before another." ; rdfs:domain kg:Workflow .
