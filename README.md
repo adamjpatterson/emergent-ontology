@@ -1,18 +1,11 @@
 # Emergent Ontology
 
-Build **source-grounded knowledge graphs with ontologies that emerge from your
-materials**.
-
-Agent skills for constructing connected graphs in [RDF](https://www.w3.org/RDF/)
-serialized as [Turtle](https://www.w3.org/TR/turtle/), with an optional offline HTML
-viewer and SVG download.
+Build source-grounded knowledge graphs with ontologies that emerge from your resources.
 
 ## Introduction
 
-This skill guides an agent in constructing an RDF graph whose vocabulary and
-organization emerge from specified resources. The graph makes concepts and
-relationships explicit and links to supporting files or URLs instead of embedding
-their full contents. It can be read into context manually or loaded through an
+This skill guides an agent in constructing an [RDF](https://www.w3.org/RDF/) graph whose vocabulary and
+organization emerge from specified resources. It uses [Turtle](https://www.w3.org/TR/turtle/) format for serialization. The graph links to supporting files or URLs instead of embedding their full contents. It can be read into context manually or loaded through an
 agent’s instruction-file mechanism. Packaged Python tools validate its structure and
 optionally generate an offline HTML visualization.
 
@@ -24,6 +17,8 @@ development of this skill.
 
 ### Ontology characteristics
 
+The skill guides agents in constructing a knowledge graph with the following characteristics:
+
 - **Emergent:** Concepts, properties, and relationships develop from the material.
 - **Connected:** Concepts form a connected graph; intermediary nodes may be used where needed.
 - **Definitions first:** RDF Schema defines introduced vocabulary before use where practical.
@@ -33,6 +28,8 @@ development of this skill.
 - **Single or modular:** Use one Turtle file or a catalog of related graph modules.
 
 ## Use cases
+
+Resulting graphs may be used in a wide range of applications including:
 
 - **APIs and languages:** Map functions, types, constraints, and interactions,
   with links to reference documentation.
@@ -57,17 +54,17 @@ export scripts and runtime requirements.
 
 Each skill package contains these components:
 
-| Component | Purpose |
+| Component                              | Purpose                                                           |
 | -------------------------------------- | ----------------------------------------------------------------- |
-| `SKILL.md` | Instructions for creating, updating, and visualizing a graph |
-| `references/construction-template.md` | Prompt template for graph construction |
-| `references/update-graph.md` | Guidance for revising existing single or modular graphs |
-| `references/modular-graphs.md` | Instructions for optional catalog and module construction |
-| `references/visualization-template.md` | Prompt template for a separate visualization task |
-| `references/visualization-tools.md` | Guidance for running the Python tools |
-| `scripts/` | Python tools for reading, validating, and exporting Turtle graphs |
-| `requirements.txt` | RDFLib and ttl-explorer runtime dependencies |
-| `LICENSE` | License for the skill package |
+| `SKILL.md`                             | Instructions for creating, updating, and visualizing a graph      |
+| `references/construction-template.md`  | Prompt template for graph construction                            |
+| `references/update-graph.md`           | Guidance for revising existing single or modular graphs           |
+| `references/modular-graphs.md`         | Instructions for optional catalog and module construction         |
+| `references/visualization-template.md` | Prompt template for a separate visualization task                 |
+| `references/visualization-tools.md`    | Guidance for running the Python tools                             |
+| `scripts/`                             | Python tools for reading, validating, and exporting Turtle graphs |
+| `requirements.txt`                     | RDFLib and ttl-explorer runtime dependencies                      |
+| `LICENSE`                              | License for the skill package                                     |
 
 ## Development
 
