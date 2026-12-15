@@ -200,10 +200,9 @@ search, navigation, RDF facts, and SVG download for the current view.
 
 A manually embedded copy can inform every session:
 Codex loads applicable `AGENTS.md` instructions at startup, placing the graph early in
-context rather than after a later file-reading tool call. Keeping that content stable
-can improve opportunities for prompt-prefix cache reuse. Caching is based on matching
-eligible input prefixes, not filenames, so this placement does not guarantee a cache
-hit; other included content can also be cached. See the [Codex instruction
+context rather than after a later file-reading tool call.
+Placing the graph early in context may help caching, but reuse depends on the input remaining unchanged.
+See the [Codex instruction
 guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and [prompt-caching
 guide](https://developers.openai.com/api/docs/guides/prompt-caching).
 
@@ -211,8 +210,7 @@ guide](https://developers.openai.com/api/docs/guides/prompt-caching).
 
 Codex's `project_doc_max_bytes` setting limits the combined instruction content loaded
 from applicable instruction files; the default is 32 KiB. A large graph embedded in
-`AGENTS.md` can exceed that limit. This is an instruction-loading limit, not a Turtle
-file-size or prompt-cache limit.
+`AGENTS.md` can exceed that limit.
 
 To increase it, set `project_doc_max_bytes` at the top level of your Codex `config.toml`
 (normally `~/.codex/config.toml`). For example, 128 KiB:
@@ -225,3 +223,8 @@ Choose a value that accommodates the graph and other applicable instructions.
 Alternatively, keep the graph in a separate Turtle file and use a short `AGENTS.md`
 instruction asking the agent to read it when needed. See the [Codex AGENTS.md
 guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance).
+
+### The graph is large
+
+Reading a graph consumes context. If it is too large to read in full, use modular
+graphs or ask the agent to search or query it for the parts needed.

@@ -186,12 +186,12 @@ module directory. The viewer combines the catalog and every direct-child `.ttl`
 file. To view only the catalog or a selected module, omit the module directory.
 
 ```text
-@emergent-ontology-opencode to visualize [graph path] as an offline HTML viewer. Save it to [output directory].
+@emergent-ontology-opencode Visualize [graph path] as an offline HTML viewer. Save it to [output directory].
 ```
 
 For example:
 
-> @emergent-ontology-opencode to visualize KNOWLEDGE.ttl with modules in .knowledge. Save the view to visualizations/.
+> @emergent-ontology-opencode Visualize KNOWLEDGE.ttl with modules in .knowledge. Save the view to visualizations/.
 
 Open the generated HTML file to explore it offline. Its **Help** section explains
 search, navigation, RDF facts, and SVG download for the current view.
