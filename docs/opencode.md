@@ -120,7 +120,7 @@ locations, and relationships of related Turtle graphs. Those graphs are saved in
 
 These names are illustrative. Boundaries emerge from the material unless you specify
 divisions. Shared concepts retain consistent identifiers across files. The catalog
-provides enough meaning to select graphs without reproducing their contents.
+describes what each module covers so the agent can choose which modules to read.
 
 ### Load the graph
 
@@ -166,10 +166,10 @@ stay stable where meanings remain the same; the organization can evolve.
 
 #### Anatomy of the update prompt
 
-| Part | Purpose |
-| ---------------- | -------------------------------------------------------------------------------------------------------- |
-| Skill invocation | Selects the installed skill using your agent's syntax |
-| Graph path | Identifies the existing graph, or the catalog for modular graphs; replace `KNOWLEDGE.ttl` with your path |
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill invocation | `@emergent-ontology-opencode` | Selects the installed skill using your agent's syntax |
+| Graph path | `KNOWLEDGE.ttl` | Identifies the existing graph, or the catalog for modular graphs; replace `KNOWLEDGE.ttl` with your path |
 
 You can qualify the request with a specific correction or a new resource or scope.
 The agent updates the Headers when you change the target and asks for clarification
