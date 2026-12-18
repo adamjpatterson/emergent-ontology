@@ -27,18 +27,14 @@ The skill guides agents in constructing a knowledge graph with the following cha
 - **Internally meaningful:** Nodes can be explained within the graph, without external links.
 - **Single or modular:** Use one Turtle file or a catalog of related graph modules.
 
-## Use cases
+### Use cases
 
-Resulting graphs may be used in a wide range of applications including:
+Graphs built using the Emergent Ontology skill may be used in a wide range of applications including:
 
-- **APIs and languages:** Map functions, types, constraints, and interactions,
-  with links to reference documentation.
-- **Codebases:** Represent components, dependencies, and design relationships
-  to support navigation, debugging, and planning changes.
-- **Research materials:** Connect concepts and evidence across papers, books,
-  or technical documents.
-- **Project knowledge:** Organize decisions, requirements, and supporting
-  materials into a graph an agent can consult.
+- **APIs and languages:** Represent functions, types, and language rules with links to reference documentation.
+- **Codebases:** Represent components and dependencies with links to the relevant files.
+- **Research materials:** Connect concepts and evidence across documents, with links to supporting sources.
+- **Project knowledge:** Organize decisions and requirements into a graph an agent can consult.
 
 ## Choose your agent
 
